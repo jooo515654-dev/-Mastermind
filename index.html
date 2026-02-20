@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastermind</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <!-- الشريط الجانبي للمحادثات -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-comments"></i> Mastermind</h2>
+                <button class="new-chat-btn" onclick="createNewChat()">
+                    <i class="fas fa-plus"></i> 
+                </button>
+            </div>
+            <div class="chats-list" id="chatsList">
+                <!-- هتتضاف المحادثات هنا بالجافاسكريبت -->
+            </div>
+        </aside>
+
+        <!-- منطقة المحادثة الرئيسية -->
+        <main class="main">
+            <!-- شريط العلوي -->
+            <header class="chat-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="personality-selector">
+                    <label for="personality"><i class="fas fa-robot"></i>اختر الاصدار </label>
+                    <select id="personality" onchange="changePersonality()">
+                        <option value="excited">1.1.4</option>
+                        <option value="smart" selected>1.1.5</option>
+                        <option value="boring">1.1.8</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- منطقة عرض المحادثة -->
+            <div class="chat-container" id="chatContainer">
+                <div class="messages" id="messages">
+                    <!-- الرسالة الترحيبية -->
+                    <div class="message assistant">
+                        <div class="avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-wrapper">
+                            <div class="message-content">
+                                <div class="typing-text">مرحباً! أنا النموذج الذكي . كيف يمكنني مساعدتك اليوم؟</div>
+                            </div>
+                            <span class="message-time">الآن</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منطقة الإدخال -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="لنتحدث سويًا" 
+                        rows="1"
+                        onkeydown="handleKeyDown(event)"
+                    ></textarea>
+                    <button id="sendButton" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
